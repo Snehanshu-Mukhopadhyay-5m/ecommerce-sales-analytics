@@ -86,6 +86,8 @@ Generated in [`notebooks/02_cohort_and_sla_analysis.ipynb`](notebooks/02_cohort_
 
 ### Power BI Multi-Fact Star Schema
 
+![Power BI Star Schema Model](dashboard/screenshots/6-star-schema.png)
+
 | Table | Type | Grain / Primary Key | Relationships |
 |---|---|---|---|
 | `fact_orders` | Fact | 1 row per delivered `order_id` | Linked to `dim_date`, `dim_customers` |
@@ -94,7 +96,6 @@ Generated in [`notebooks/02_cohort_and_sla_analysis.ipynb`](notebooks/02_cohort_
 | `dim_date` | Dimension | Continuous daily calendar (`order_date`) | Marked as Date Table; `1:*` to both facts |
 | `dim_products` | Dimension | 1 row per `product_id` (English category) | `1:*` single-direction to `fact_order_items` |
 | `dim_sellers` | Dimension | 1 row per `seller_id` | `1:*` single-direction to `fact_order_items` |
-![Power BI Star Schema Model](dashboard/screenshots/6-star-schema.png)
 
 ### Data Engineering Traps Resolved
 * **Fan-Out Join Prevention:** Pre-aggregated `order_items` and `order_payments` to order grain before joining, ensuring GMV reconciles identically across SQL, Python, and Power BI (`R$ 15,418,394.83`).
